@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f2f4ef">
+  <title>Sign in | OMES</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root { color-scheme: light; --ink: #1d2b2b; --muted: #64736e; --paper: #f2f4ef; --panel: #fff; --line: #d7dfd8; --green: #18715e; --red: #a63d32; }
+    * { box-sizing: border-box; }
+    body { margin: 0; min-height: 100vh; display: grid; grid-template-columns: minmax(0, 1fr) minmax(340px, 0.8fr); color: var(--ink); background: var(--paper); font-family: "DM Sans", sans-serif; }
+    .brand { display: flex; flex-direction: column; justify-content: space-between; padding: clamp(32px, 7vw, 92px); background: linear-gradient(145deg, #dce9df 0%, #e8eee8 55%, #f2f4ef 100%); border-right: 1px solid var(--line); }
+    .wordmark { font: 800 24px "Manrope", sans-serif; letter-spacing: 0; }
+    .wordmark span { color: var(--green); }
+    .intro { max-width: 550px; margin: auto 0; padding: 52px 0; }
+    .eyebrow { color: var(--green); font: 500 12px "DM Mono", monospace; text-transform: uppercase; }
+    h1 { max-width: 500px; margin: 18px 0; font: 700 clamp(38px, 5vw, 64px) "Manrope", sans-serif; line-height: 1.08; letter-spacing: 0; }
+    .intro p { max-width: 440px; color: var(--muted); font-size: 17px; line-height: 1.65; }
+    .local-note { color: var(--muted); font: 400 12px "DM Mono", monospace; }
+    .side { display: grid; place-items: center; padding: 36px; }
+    .form-wrap { width: min(100%, 390px); animation: arrive 380ms ease-out both; }
+    h2 { margin: 0 0 8px; font: 700 28px "Manrope", sans-serif; letter-spacing: 0; }
+    .sub { margin: 0 0 28px; color: var(--muted); line-height: 1.5; }
+    label { display: block; margin: 18px 0 7px; font-size: 13px; font-weight: 600; }
+    input { width: 100%; height: 46px; border: 1px solid var(--line); border-radius: 4px; padding: 0 13px; background: var(--panel); color: var(--ink); font: inherit; outline: none; }
+    input:focus { border-color: var(--green); box-shadow: 0 0 0 3px #18715e20; }
+    button { width: 100%; min-height: 46px; margin-top: 24px; border: 0; border-radius: 4px; background: var(--green); color: #fff; font: 600 14px "DM Sans", sans-serif; cursor: pointer; }
+    button:disabled { opacity: .6; cursor: wait; }
+    .switch { margin-top: 20px; color: var(--muted); text-align: center; font-size: 13px; }
+    .switch button { width: auto; min-height: 0; margin: 0; padding: 0; background: none; color: var(--green); font: 600 13px "DM Sans", sans-serif; }
+    .message { min-height: 22px; margin-top: 14px; color: var(--red); font-size: 13px; line-height: 1.5; }
+    .message.success { color: var(--green); }
+    .resend { width: auto; min-height: 0; margin: 4px 0 0; padding: 0; background: none; color: var(--green); font: 600 13px "DM Sans", sans-serif; }
+    @keyframes arrive { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+    @media (max-width: 760px) { body { grid-template-columns: 1fr; } .brand { min-height: 240px; padding: 24px; border-right: 0; border-bottom: 1px solid var(--line); } .intro { padding: 35px 0 14px; } h1 { font-size: 38px; } .intro p, .local-note { display: none; } .side { padding: 34px 24px; align-items: start; } }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; } }
+  </style>
+</head>
+<body>
+  <section class="brand">
+    <div class="wordmark">OMES<span>.</span></div>
+    <div class="intro"><div class="eyebrow">Access estate review</div><h1>Know what your databases are carrying.</h1><p>Sign in to review scan results and securely retrieve your reports.</p></div>
+    <div class="local-note">24-HOUR TRIAL / UP TO 2 DATABASES</div>
+  </section>
+  <main class="side">
+    <div class="form-wrap">
+      <h2 id="title">Create your account</h2>
+      <p class="sub" id="subtitle">Start a free, one-day evaluation. No payment details required.</p>
+      <form id="auth-form">
+        <label for="email">Work email</label><input id="email" name="email" type="email" autocomplete="email" maxlength="254" required>
+        <label for="password">Password</label><input id="password" name="password" type="password" autocomplete="new-password" minlength="12" required>
+        <button id="submit" type="submit">Create account</button>
+      </form>
+      <div class="switch"><span id="switch-copy">Already have an account?</span> <button id="switch" type="button">Sign in</button></div>
+      <div id="message" class="message" role="status" aria-live="polite"></div>
+      <button id="resend" class="resend" type="button" hidden>Resend verification email</button>
+    </div>
+  </main>
+  <script>
+    const form = document.querySelector("#auth-form");
+    const password = document.querySelector("#password");
+    const submit = document.querySelector("#submit");
+    const message = document.querySelector("#message");
+    const resend = document.querySelector("#resend");
+    let registering = true;
+    document.querySelector("#switch").addEventListener("click", () => {
+      registering = !registering;
+      document.querySelector("#title").textContent = registering ? "Create your account" : "Welcome back";
+      document.querySelector("#subtitle").textContent = registering ? "Start a free, one-day evaluation. No payment details required." : "Sign in to continue to your reports.";
+      document.querySelector("#switch-copy").textContent = registering ? "Already have an account?" : "New to OMES?";
+      document.querySelector("#switch").textContent = registering ? "Sign in" : "Create account";
+      submit.textContent = registering ? "Create account" : "Sign in";
+      password.autocomplete = registering ? "new-password" : "current-password";
+      password.minLength = registering ? 12 : 1;
+      message.textContent = "";
+      message.classList.remove("success");
+      resend.hidden = true;
+    });
+    resend.addEventListener("click", async () => {
+      resend.disabled = true;
+      message.classList.remove("success");
+      try {
+        const response = await fetch("/api/auth/resend-verification", {
+          method: "POST", headers: { "Content-Type": "application/json" }, credentials: "same-origin",
+          body: JSON.stringify({ email: form.email.value, password: password.value })
+        });
+        const result = await response.json();
+        if (!response.ok) throw new Error(result.detail || "Could not resend verification email");
+        message.textContent = result.message;
+        message.classList.add("success");
+      } catch (error) {
+        message.textContent = error.message;
+      } finally {
+        resend.disabled = false;
+      }
+    });
+    form.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      submit.disabled = true;
+      message.textContent = "";
+      message.classList.remove("success");
+      resend.hidden = true;
+      try {
+        const response = await fetch(`/api/auth/${registering ? "register" : "login"}`, {
+          method: "POST", headers: { "Content-Type": "application/json" }, credentials: "same-origin",
+          body: JSON.stringify({ email: form.email.value, password: password.value })
+        });
+        const result = await response.json();
+        if (!response.ok) throw new Error(result.detail || "Could not sign in");
+        if (result.verification_required) {
+          resend.hidden = false;
+          if (result.verification_email_sent) {
+            message.textContent = "Account created. Verify your email before signing in.";
+            message.classList.add("success");
+          } else {
+            message.textContent = "Account created, but the verification email could not be sent. Try resending.";
+          }
+          return;
+        }
+        location.assign("/portal");
+      } catch (error) {
+        message.textContent = error.message;
+        if (!registering && error.message === "Verify your email before signing in") resend.hidden = false;
+      } finally {
+        submit.disabled = false;
+      }
+    });
+    const verificationToken = new URLSearchParams(location.hash.slice(1)).get("verify");
+    if (verificationToken) {
+      history.replaceState(null, "", location.pathname + location.search);
+      message.textContent = "Verifying your email...";
+      fetch("/api/auth/verify-email", {
+        method: "POST", headers: { "Content-Type": "application/json" }, credentials: "same-origin",
+        body: JSON.stringify({ token: verificationToken })
+      }).then(async (response) => {
+        const result = await response.json();
+        if (!response.ok) throw new Error(result.detail || "Could not verify email");
+        location.assign("/portal");
+      }).catch((error) => {
+        message.textContent = error.message;
+      });
+    }
+  </script>
+</body>
+</html>

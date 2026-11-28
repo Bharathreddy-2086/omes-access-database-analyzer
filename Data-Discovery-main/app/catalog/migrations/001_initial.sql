@@ -1,0 +1,4 @@
+-- Migration 001: Initial inventory catalog
+-- SQLite: execute catalog/schema.sql.
+-- PostgreSQL/Aurora: translate the canonical schema into PostgreSQL types and apply it with Alembic or Flyway.
+-- This file intentionally contains no psql-specific \i directive.

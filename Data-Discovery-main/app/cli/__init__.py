@@ -1,0 +1,1 @@
+"""OMES command-line package."""

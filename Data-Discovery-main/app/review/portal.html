@@ -1,0 +1,272 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f2f4ef">
+  <title>Your workspace | OMES</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root { color-scheme: light; --ink: #1d2b2b; --muted: #64736e; --paper: #f2f4ef; --panel: #fff; --line: #d7dfd8; --green: #18715e; }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--paper); color: var(--ink); font-family: "DM Sans", sans-serif; }
+    header { display: flex; align-items: center; justify-content: space-between; min-height: 68px; padding: 0 clamp(20px, 5vw, 72px); border-bottom: 1px solid var(--line); background: #fff; }
+    .wordmark { font: 800 21px "Manrope", sans-serif; }.wordmark span { color: var(--green); }
+    .account { display: flex; gap: 18px; align-items: center; color: var(--muted); font-size: 13px; }
+    .account button { border: 0; padding: 7px 0; background: transparent; color: var(--green); font: 600 13px "DM Sans", sans-serif; cursor: pointer; }
+    main { width: min(100% - 40px, 1040px); margin: 42px auto; }
+    .top { display: flex; justify-content: space-between; align-items: end; gap: 24px; padding-bottom: 26px; border-bottom: 1px solid var(--line); }
+    .eyebrow { color: var(--green); font: 500 11px "DM Mono", monospace; text-transform: uppercase; }
+    h1 { margin: 8px 0 0; font: 700 32px "Manrope", sans-serif; letter-spacing: 0; }
+    .scan { display: inline-flex; align-items: center; min-height: 42px; padding: 0 16px; border-radius: 4px; background: var(--green); color: #fff; text-decoration: none; font-size: 13px; font-weight: 600; }
+    .contract-note { margin: 20px 0; color: var(--muted); font-size: 13px; }
+    .agent-area { padding: 22px 0 8px; border-bottom: 1px solid var(--line); }
+    .agent-heading { display: flex; align-items: end; justify-content: space-between; gap: 16px; }
+    .agent-heading h2 { margin: 0 0 8px; }
+    .agent-form { display: flex; align-items: end; gap: 10px; margin: 10px 0 18px; }
+    .agent-form label { display: grid; gap: 6px; color: var(--muted); font-size: 12px; }
+    .agent-form input { width: min(340px, 58vw); height: 38px; border: 1px solid var(--line); border-radius: 3px; padding: 0 10px; font: inherit; }
+    .agent-form button, .agent-row button, .token-panel button { min-height: 36px; border: 1px solid var(--green); border-radius: 3px; padding: 0 12px; background: var(--green); color: #fff; font: 600 12px "DM Sans", sans-serif; cursor: pointer; }
+    .agent-form button:disabled, .agent-row button:disabled, .token-panel button:disabled { opacity: .55; cursor: wait; }
+    .agent-row { padding: 15px 0; border-top: 1px solid var(--line); }
+    .agent-row-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    .agent-name { font-weight: 700; }
+    .agent-meta { color: var(--muted); font: 11px "DM Mono", monospace; overflow-wrap: anywhere; }
+    .agent-roots { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+    .agent-root { display: flex; align-items: center; gap: 10px; border: 1px solid var(--line); border-radius: 3px; padding: 8px 10px; font-size: 12px; }
+    .agent-root button { min-height: 30px; padding: 0 9px; }
+    .agent-row .revoke { border-color: var(--line); background: transparent; color: var(--muted); }
+    .token-panel { margin: 14px 0; padding: 14px 0; border-top: 1px solid var(--line); }
+    .token-panel p { color: var(--muted); font-size: 13px; line-height: 1.5; }
+    .token-panel pre { max-height: 220px; overflow: auto; padding: 12px; background: #e9eee9; color: var(--ink); font: 12px "DM Mono", monospace; white-space: pre-wrap; overflow-wrap: anywhere; }
+    .agent-error { min-height: 20px; margin: 8px 0; color: #a63d32; font-size: 13px; }
+    .agent-jobs { margin: 6px 0 20px; }
+    .agent-job { display: flex; justify-content: space-between; gap: 16px; padding: 10px 0; border-top: 1px solid var(--line); font-size: 12px; }
+    .agent-job a { color: var(--green); margin-left: 10px; }
+    .status { display: flex; flex-wrap: wrap; gap: 28px; padding: 18px 0; border-bottom: 1px solid var(--line); color: var(--muted); font: 12px "DM Mono", monospace; }
+    .status strong { color: var(--ink); font-weight: 500; }
+    h2 { margin: 32px 0 12px; font: 700 18px "Manrope", sans-serif; }
+    .report { display: grid; grid-template-columns: minmax(180px, 1fr) auto; align-items: center; gap: 12px 24px; padding: 17px 0; border-top: 1px solid var(--line); }
+    .job { font: 12px "DM Mono", monospace; overflow-wrap: anywhere; }
+    .files { display: flex; flex-wrap: wrap; justify-content: end; gap: 8px; }
+    .files a { padding: 7px 10px; border: 1px solid var(--line); border-radius: 3px; color: var(--green); text-decoration: none; font-size: 12px; }
+    .empty, .error { padding: 20px 0; color: var(--muted); font-size: 14px; }
+    @media (max-width: 600px) { .top { align-items: start; flex-direction: column; } h1 { font-size: 27px; } .report { grid-template-columns: 1fr; } .files { justify-content: start; } .account { gap: 8px; } }
+  </style>
+</head>
+<body>
+  <header><div class="wordmark">OMES<span>.</span></div><div class="account"><span id="email"></span><button id="logout" type="button">Sign out</button></div></header>
+  <main>
+    <div class="top"><div><div class="eyebrow">Workspace</div><h1>Your reports</h1></div><a class="scan" href="/">Open review console</a></div>
+    <div class="status" id="status">Loading account…</div>
+    <p class="contract-note" id="contract-note" hidden>To activate or renew contracted access, contact your OMES account representative.</p>
+    <section class="agent-area" aria-labelledby="agents-title">
+      <div class="agent-heading"><h2 id="agents-title">Customer scan agents</h2></div>
+      <p class="empty">Agents scan only the Access folders configured on the customer server. Source files stay there; the website receives scan metadata.</p>
+      <form class="agent-form" id="agent-form">
+        <label for="agent-name">Windows server name<input id="agent-name" name="name" maxlength="100" required placeholder="Finance file server"></label>
+        <button id="enroll-agent" type="submit">Enroll agent</button>
+      </form>
+      <div class="token-panel" id="agent-token-panel" hidden>
+        <strong>Copy this configuration now</strong>
+        <p>The token is shown once. Save this file as <code>C:\ProgramData\OMES Agent\agent.json</code> on the customer server and replace the sample root ID, label, and local or UNC path. Protect it so only the agent service account and administrators can read it.</p>
+        <pre id="agent-config"></pre>
+        <button id="copy-agent-config" type="button">Copy configuration</button>
+      </div>
+      <div id="agent-error" class="agent-error" role="status" aria-live="polite"></div>
+      <div id="agents" class="empty">Loading agents…</div>
+      <h2>Agent scan jobs</h2>
+      <div id="agent-jobs" class="agent-jobs empty">Loading jobs…</div>
+    </section>
+    <h2>Saved scans</h2>
+    <div id="reports" class="empty">Loading reports…</div>
+  </main>
+  <script>
+    const reports = document.querySelector("#reports");
+    const agents = document.querySelector("#agents");
+    const agentJobs = document.querySelector("#agent-jobs");
+    const agentError = document.querySelector("#agent-error");
+    let accountCanScan = false;
+
+    function appendText(parent, tag, className, value) {
+      const element = document.createElement(tag);
+      if (className) element.className = className;
+      element.textContent = value;
+      parent.append(element);
+      return element;
+    }
+
+    async function readJson(response) {
+      const result = await response.json();
+      if (!response.ok) throw new Error(result.detail || "Request failed");
+      return result;
+    }
+
+    async function createAgentScan(agentId, rootId, button) {
+      button.disabled = true;
+      agentError.textContent = "";
+      try {
+        await readJson(await fetch(`/api/agents/${encodeURIComponent(agentId)}/jobs`, {
+          method: "POST", headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ root_id: rootId })
+        }));
+        await loadAgentData();
+      } catch (error) {
+        agentError.textContent = error.message;
+      } finally {
+        button.disabled = false;
+      }
+    }
+
+    async function revokeAgent(agentId, button) {
+      if (!confirm("Revoke this agent? It will lose access and its queued jobs will be cancelled.")) return;
+      button.disabled = true;
+      try {
+        const response = await fetch(`/api/agents/${encodeURIComponent(agentId)}/revoke`, { method: "POST" });
+        if (!response.ok) throw new Error((await response.json()).detail || "Could not revoke agent");
+        await loadAgentData();
+      } catch (error) {
+        agentError.textContent = error.message;
+      } finally {
+        button.disabled = false;
+      }
+    }
+
+    async function loadAgentData() {
+      const [agentResponse, jobResponse] = await Promise.all([
+        fetch("/api/agents"), fetch("/api/agent-jobs")
+      ]);
+      if (agentResponse.status === 401 || jobResponse.status === 401) { location.assign("/login"); return; }
+      const [agentList, jobList] = await Promise.all([readJson(agentResponse), readJson(jobResponse)]);
+      agents.replaceChildren();
+      if (!agentList.items.length) {
+        agents.textContent = "No agents enrolled yet.";
+        agents.className = "empty";
+      } else {
+        agents.className = "";
+        for (const agent of agentList.items) {
+          const row = document.createElement("div"); row.className = "agent-row";
+          const head = document.createElement("div"); head.className = "agent-row-head";
+          const identity = document.createElement("div");
+          appendText(identity, "div", "agent-name", agent.name);
+          const recent = agent.last_seen_at && Date.now() - new Date(agent.last_seen_at).getTime() < 180000;
+          appendText(identity, "div", "agent-meta", `${agent.status} · ${recent ? "online" : "offline"} · ${agent.agent_id}`);
+          head.append(identity);
+          const revoke = document.createElement("button"); revoke.className = "revoke";
+          revoke.type = "button"; revoke.textContent = agent.status === "active" ? "Revoke" : "Revoked";
+          revoke.disabled = agent.status !== "active";
+          revoke.addEventListener("click", () => revokeAgent(agent.agent_id, revoke));
+          head.append(revoke); row.append(head);
+          const rootList = document.createElement("div"); rootList.className = "agent-roots";
+          for (const root of agent.roots || []) {
+            const rootRow = document.createElement("div"); rootRow.className = "agent-root";
+            const countLabel = root.database_count > 5000 ? "5000+ Access files · split this root" : `${root.database_count} Access file(s)`;
+            appendText(rootRow, "span", "", `${root.label} · ${countLabel}`);
+            const scan = document.createElement("button"); scan.type = "button";
+            scan.textContent = "Scan"; scan.disabled = !accountCanScan || agent.status !== "active" || root.database_count < 1 || root.database_count > 5000;
+            scan.addEventListener("click", () => createAgentScan(agent.agent_id, root.root_id, scan));
+            rootRow.append(scan); rootList.append(rootRow);
+          }
+          if (!rootList.childElementCount) appendText(rootList, "span", "agent-meta", "Waiting for configured roots");
+          row.append(rootList); agents.append(row);
+        }
+      }
+
+      agentJobs.replaceChildren();
+      if (!jobList.items.length) {
+        agentJobs.textContent = "No agent scans yet.";
+        agentJobs.className = "agent-jobs empty";
+      } else {
+        agentJobs.className = "agent-jobs";
+        for (const job of jobList.items) {
+          const row = document.createElement("div"); row.className = "agent-job";
+          const details = document.createElement("span");
+          details.textContent = `${job.root_label} · ${job.status} · ${job.accepted_count}/${job.database_limit} database(s)`;
+          const links = document.createElement("span");
+          for (const filename of job.files || []) {
+            const link = document.createElement("a");
+            link.href = `/api/reports/${encodeURIComponent(job.job_id)}/${encodeURIComponent(filename)}`;
+            link.textContent = filename; links.append(link);
+          }
+          row.append(details, links); agentJobs.append(row);
+        }
+      }
+    }
+
+    document.querySelector("#agent-form").addEventListener("submit", async (event) => {
+      event.preventDefault();
+      const button = document.querySelector("#enroll-agent");
+      button.disabled = true; agentError.textContent = "";
+      try {
+        const result = await readJson(await fetch("/api/agents", {
+          method: "POST", headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ name: document.querySelector("#agent-name").value })
+        }));
+        const example = {
+          server_url: result.server_url,
+          agent_id: result.agent_id,
+          token: result.token,
+          roots: [{ root_id: "finance-access", label: "Finance Access", path: "D:\\Shares\\Finance" }]
+        };
+        document.querySelector("#agent-config").textContent = JSON.stringify(example, null, 2);
+        document.querySelector("#agent-token-panel").hidden = false;
+        document.querySelector("#agent-name").value = "";
+        await loadAgentData();
+      } catch (error) {
+        agentError.textContent = error.message;
+      } finally {
+        button.disabled = false;
+      }
+    });
+
+    document.querySelector("#copy-agent-config").addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(document.querySelector("#agent-config").textContent);
+        document.querySelector("#copy-agent-config").textContent = "Copied";
+      } catch {
+        agentError.textContent = "Clipboard unavailable. Select and copy the configuration text.";
+      }
+    });
+
+    async function load() {
+      const [accountResponse, reportResponse] = await Promise.all([fetch("/api/auth/me"), fetch("/api/reports")]);
+      if (accountResponse.status === 401 || reportResponse.status === 401) { location.assign("/login"); return; }
+      if (!accountResponse.ok || !reportResponse.ok) throw new Error("Workspace could not be loaded");
+      const account = await accountResponse.json();
+      const reportList = await reportResponse.json();
+      accountCanScan = account.can_scan;
+      document.querySelector("#email").textContent = account.email;
+      const planTiming = account.plan === "paid"
+        ? (account.plan_expires_at ? `Contract ends ${new Date(account.plan_expires_at).toLocaleString()}` : "Contract active")
+        : `Trial ends ${new Date(account.trial_expires_at).toLocaleString()}`;
+      document.querySelector("#status").innerHTML = `<span>Plan <strong>${account.plan}</strong></span><span>${planTiming}</span><span>Database scans left <strong>${account.databases_remaining}</strong></span>`;
+      document.querySelector("#contract-note").hidden = account.can_scan;
+      reports.replaceChildren();
+      if (!reportList.items.length) {
+        reports.textContent = "No saved scans yet. Start an agent scan or use the review console.";
+        reports.className = "empty";
+      } else {
+        reports.className = "";
+        for (const job of reportList.items) {
+          const row = document.createElement("div"); row.className = "report";
+          const id = document.createElement("div"); id.className = "job"; id.textContent = `Scan ${job.job_id}`;
+          const links = document.createElement("div"); links.className = "files";
+          for (const filename of job.files) {
+            const link = document.createElement("a"); link.href = `/api/reports/${encodeURIComponent(job.job_id)}/${encodeURIComponent(filename)}`;
+            link.textContent = filename; links.append(link);
+          }
+          row.append(id, links); reports.append(row);
+        }
+      }
+      await loadAgentData();
+    }
+    document.querySelector("#logout").addEventListener("click", async () => {
+      try { await fetch("/api/auth/logout", { method: "POST" }); } finally { location.assign("/login"); }
+    });
+    load().catch(error => { reports.textContent = error.message; reports.className = "error"; });
+    setInterval(() => loadAgentData().catch(error => { agentError.textContent = error.message; }), 20000);
+  </script>
+</body>
+</html>

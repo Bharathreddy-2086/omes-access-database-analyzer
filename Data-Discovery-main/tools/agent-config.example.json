@@ -1,0 +1,12 @@
+{
+  "server_url": "https://omes.example.com",
+  "agent_id": "paste-agent-id-from-OMES",
+  "token": "paste-one-time-token-from-OMES",
+  "roots": [
+    {
+      "root_id": "finance-access",
+      "label": "Finance Access files",
+      "path": "D:\\AgencyShares\\Finance"
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+# Local Python environments and caches
+.venv/
+__pycache__/
+*.py[cod]
+
+# Packaged runtimes and generated build artifacts
+runtime/
+build/
+dist/
+!app/frontend/dist/
+!app/frontend/dist/**
+*.spec.bak
+*.zip
+
+# Local scan inputs, outputs, and extracted VBA may contain customer data
+app/sample_estate/
+app/output/
+app/vba_exports/
+
+# Local secrets and environment configuration
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+*.p12
+*.pfx
+secrets.*
+agent.json
+agent-config.json
+
+# Editor and operating-system files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
